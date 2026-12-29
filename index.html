@@ -214,7 +214,7 @@
 		<section class="slide" id="slide-14" aria-labelledby="heading-14">
 			<h2 id="heading-14">Machine Learning Workflow</h2>
 			<img src="images/ml-flow.png" alt="Machine learning workflow">
-			<div class="captions"><p class="fragment">We train using examples whose inputs and targets are already known. The resulting model is the function <var>f</var> we learn.</p><p class="fragment"><strong>December 2026 update:</strong> Many language models are pretrained by predicting the next token in text: the text itself supplies the target. Further training can shape their behaviour.</p></div>
+			<div class="captions"><p class="fragment">In this supervised-learning example, we train using examples whose inputs and targets are already known. The resulting model is the function <var>f</var> we learn.</p><p class="fragment"><strong>December 2026 update:</strong> Many language models are pretrained by predicting the next token in text: the text itself supplies the target. Further training can shape their behaviour.</p></div>
 		</section>
 		<section class="slide" id="slide-15" aria-labelledby="heading-15">
 			<h2 id="heading-15">Is Machine Learning Easy?</h2>
@@ -248,7 +248,7 @@
 			<table><thead><tr><th>Model</th><th>Details</th><th>MAE</th></tr></thead><tbody>
 				<tr><td>Linear Regression</td><td>1 feature</td><td>$57k</td></tr><tr><td>KNN</td><td>k=3, 2 features</td><td>$54k</td></tr><tr><td>Linear Regression</td><td>2 features</td><td>$46k</td></tr><tr><td>Linear Regression</td><td>10 features</td><td>$22k</td></tr>
 			</tbody></table>
-			<div class="captions"><p class="fragment">Here we compare mean absolute error (MAE): the average size of the prediction errors. Lower is better on this measure.</p><p class="fragment">Adding features improves these results, but the right metric and evaluation depend on the product and its use case.</p><p class="fragment"><strong>December 2026 update:</strong> For an AI assistant or agent, evaluate representative held-out tasks as well as outputs: did the answer or completed action meet the user's goal?</p></div>
+			<div class="captions"><p class="fragment">Here we compare mean absolute error (MAE): the average size of the prediction errors. Lower is better on this measure.</p><p class="fragment">The evaluation method for these figures is unknown, so they don't establish performance on unseen houses. Use representative held-out data to evaluate that.</p><p class="fragment"><strong>December 2026 update:</strong> For an AI assistant or agent, evaluate representative held-out tasks as well as outputs: did the answer or completed action meet the user's goal?</p></div>
 		</section>
 		<section class="slide" id="slide-21" aria-labelledby="heading-21">
 			<h2 id="heading-21">Is Machine Learning Easy?</h2>
@@ -274,13 +274,13 @@
 			<h2 id="heading-25">Music Recommender</h2>
 			<img src="images/listening_to_music.jpg" alt="Person listening to music">
 			<p>When confidence is low...</p><ul><li>Play it anyway?</li><li>Stop?</li></ul>
-			<div class="captions"><p class="fragment">Imagine you're building a music autoplay feature. Each next-track recommendation comes with a degree of confidence.</p><p class="fragment">If confidence is low, would you play it anyway or stop and let the listener choose? Consider the cost of a wrong choice.</p><p class="fragment">Photo by <a href="https://unsplash.com/@planeteelevene">Muhammadtaha Ibrahim Ma'aji</a> on Unsplash.</p><p class="fragment"><strong>December 2026 update:</strong> An agent recommending a song might act autonomously; an action with greater consequences may need a person's approval.</p></div>
+			<div class="captions"><p class="fragment">Imagine you're building a music autoplay feature. Each next-track recommendation comes with a degree of confidence.</p><p class="fragment">If confidence is low, would you play it anyway or stop and let the listener choose? Consider the cost of a wrong choice.</p><p class="fragment">Confidence estimates need calibration and validation for the task; an AI system's stated confidence alone isn't a reliable basis for deciding when to ask a person.</p><p class="fragment">Photo by <a href="https://unsplash.com/@planeteelevene">Muhammadtaha Ibrahim Ma'aji</a> on Unsplash.</p><p class="fragment"><strong>December 2026 update:</strong> An agent recommending a song might act autonomously; an action with greater consequences may need a person's approval.</p></div>
 		</section>
 		<section class="slide" id="slide-26" aria-labelledby="heading-26">
 			<h2 id="heading-26">Cancer Screener</h2>
 			<img src="images/x-ray.jpg" alt="X-ray image">
 			<p>When confidence is low...</p><ul><li>Diagnose?</li><li>Defer to human expert?</li></ul>
-			<div class="captions"><p class="fragment">Now imagine a cancer screening system. What should happen when its prediction has low confidence?</p><p class="fragment">Consider both a false positive and a missed cancer. The consequences are very different from an unwanted song, so the response may be different too.</p><p class="fragment">Photo by <a href="https://unsplash.com/@owenbeard">Owen Beard</a> on Unsplash.</p><p class="fragment"><strong>December 2026 update:</strong> Human oversight alone doesn't make a high-stakes AI system safe: the whole clinical workflow needs validation and clear responsibility.</p></div>
+			<div class="captions"><p class="fragment">Now imagine a cancer screening system. What should happen when its prediction has low confidence?</p><p class="fragment">Consider both a false positive and a missed cancer. The consequences are very different from an unwanted song, so the response may be different too.</p><p class="fragment">Confidence estimates need calibration and validation for this clinical task; stated confidence alone isn't a reliable basis for deciding when to defer to an expert.</p><p class="fragment">Photo by <a href="https://unsplash.com/@owenbeard">Owen Beard</a> on Unsplash.</p><p class="fragment"><strong>December 2026 update:</strong> Human oversight alone doesn't make a high-stakes AI system safe: the whole clinical workflow needs validation and clear responsibility.</p></div>
 		</section>
 		<section class="slide" id="slide-27" aria-labelledby="heading-27">
 			<h2 id="heading-27">So Cheat!</h2><img src="images/insert-coin.jpg" alt="Insert coin">
