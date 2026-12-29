@@ -1,97 +1,365 @@
 <!doctype html>
-<html>
-
+<html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="author" content="Paul Brabban">
 	<title>This Machine Learning Business | Tempered Works Ltd.</title>
-	<meta name="author" content="Paul Brabban" />
-
-	<link rel="stylesheet" href="dist/reset.css">
-	<link rel="stylesheet" href="dist/reveal.css">
-	<link rel="stylesheet" href="dist/theme/black.css" id="theme">
-	<link rel="stylesheet" media="print" href="dist/theme/beige.css" id="theme">
-
-	<!-- Theme used for syntax highlighted code -->
-	<link rel="stylesheet" href="plugin/highlight/monokai.css" id="highlight-theme">
-
 	<style>
-		footer {
-			font-size: smaller;
-			text-align: center;
+		:root {
+			color-scheme: dark;
+			font: 1.25rem/1.45 system-ui, sans-serif;
+			background: #191919;
+			color: #fff;
 		}
-		figcaption {
-			font-size: smaller;
-			text-align: right;
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+		body { margin: 0; }
+		.slides { margin: 0 auto; max-width: 1200px; }
+		.slide {
+			min-height: 100vh;
+			min-height: 100svh;
+			padding: 5vh 6vw 8rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			scroll-snap-align: start;
+			scroll-margin-top: 0;
+		}
+		.slide + .slide { border-top: 1px solid #444; }
+		h1, h2, h3 { line-height: 1.15; text-transform: uppercase; }
+		h1 { font-size: clamp(2rem, 7vw, 4.5rem); }
+		h2 { font-size: clamp(1.8rem, 5vw, 3.25rem); }
+		h3 { font-size: clamp(1.3rem, 3vw, 2rem); }
+		a { color: #42affa; }
+		a:hover { color: #8dcffc; }
+		img { max-width: 100%; max-height: 62vh; height: auto; object-fit: contain; }
+		table { border-collapse: collapse; margin: 1rem auto; }
+		th, td { padding: .3rem .8rem; border-bottom: 1px solid #777; }
+		blockquote { max-width: 42em; }
+		footer, figcaption, .small { font-size: .8em; }
+		.notes { margin-top: 1.5rem; text-align: left; font-size: .8em; }
+		.notes summary { cursor: pointer; }
+		.controls {
+			position: fixed;
+			z-index: 1;
+			right: 1rem;
+			bottom: 1rem;
+			display: flex;
+			align-items: center;
+			gap: .75rem;
+			padding: .5rem .75rem;
+			border-radius: .5rem;
+			background: #191919eF;
+			box-shadow: 0 0 1rem #0008;
+		}
+		button { font: inherit; color: inherit; background: #333; border: 1px solid #888; border-radius: .3rem; padding: .25rem .65rem; cursor: pointer; }
+		button:disabled { opacity: .45; cursor: default; }
+		#slide-count { min-width: 4.5em; text-align: center; font-size: .8em; }
+		@media (max-width: 600px) {
+			:root { font-size: 1rem; }
+			.slide { padding-inline: 1rem; }
+			table { font-size: .8em; }
+			th, td { padding: .25rem; }
+		}
+		@media print {
+			:root { color-scheme: light; background: white; color: black; }
+			.slide { min-height: 0; page-break-after: always; padding: 1cm; }
+			.controls { display: none; }
+			.notes { display: none; }
 		}
 	</style>
 </head>
-
 <body>
-	<div class="reveal">
-		<div class="slides">
-			<section data-markdown="content/1-intro.md" data-separator="^\n\n\n" data-separator-vertical="^\n---\n$"
-				data-separator-notes="^Note:" data-charset="utf-8">
-			</section>
-
-			<section data-markdown="content/2-why-ml.md" data-separator="^\n\n\n" data-separator-vertical="^\n---\n$"
-				data-separator-notes="^Note:" data-charset="utf-8">
-			</section>
-
-			<section data-markdown="content/3-example.md" data-separator="^\n\n\n" data-separator-vertical="^\n---\n$"
-				data-separator-notes="^Note:" data-charset="utf-8">
-			</section>
-
-			<section data-markdown="content/4-challenges.md" data-separator="^\n\n\n"
-				data-separator-vertical="^\n---\n$" data-separator-notes="^Note:" data-charset="utf-8">
-			</section>
-
-			<section data-markdown="content/5-cheating.md" data-separator="^\n\n\n" data-separator-vertical="^\n---\n$"
-				data-separator-notes="^Note:" data-charset="utf-8">
-			</section>
-
-			<section data-markdown="content/6-finish.md" data-separator="^\n\n\n" data-separator-vertical="^\n---\n$"
-				data-separator-notes="^Note:" data-charset="utf-8">
-			</section>
-		</div>
-	</div>
-
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script src="plugin/math/math.js"></script>
+	<main class="slides" id="top">
+		<section class="slide" id="slide-1" aria-label="Slide 1">
+			<img src="images/ee-cover-slide.jpg" alt="Equal Experts presentation cover">
+			<hr>
+			<footer><a href="https://twitter.com/brabster">@brabster</a> | <a href="https://tempered.works">https://tempered.works</a></footer>
+		</section>
+		<section class="slide" id="slide-2" aria-labelledby="heading-2">
+			<h2 id="heading-2">Contents</h2>
+			<ul>
+				<li>Why machine learning?</li>
+				<li>How we build models</li>
+				<li>Machine learning challenges</li>
+				<li>“Cheating” at machine learning</li>
+			</ul>
+			<hr>
+			<footer><a href="https://twitter.com/brabster">@brabster</a> | <a href="https://tempered.works">https://tempered.works</a></footer>
+		</section>
+		<section class="slide" id="slide-3" aria-labelledby="heading-3">
+			<h2 id="heading-3">User's Manual</h2>
+			<ul>
+				<li>Pop any questions 🤔 for the end in “Q and A”</li>
+				<li>Use the raise hand 👋 function to answer questions</li>
+				<li>There will be two polls 🗳 🗳 towards the end</li>
+			</ul>
+			<hr>
+			<footer><a href="https://twitter.com/brabster">@brabster</a> | <a href="https://tempered.works">https://tempered.works</a></footer>
+		</section>
+		<section class="slide" id="slide-4" aria-labelledby="heading-4">
+			<h2 id="heading-4">Before Machine Learning</h2>
+			<p><var>a</var><sup>2</sup> = <var>b</var><sup>2</sup> + <var>c</var><sup>2</sup></p>
+			<p><var>FV</var> = <var>PV</var> × (1 + <var>r</var>)<sup>n</sup></p>
+			<p><var>E</var> = <var>mc</var><sup>2</sup></p>
+			<hr>
+			<p style="font-size: 2em"><var>y</var> = <var>f</var>(<var>x</var>)</p>
+			<details class="notes"><summary>Speaker notes</summary>
+				<ul><li>Pythagoras, 500 BC</li><li>Compound interest equation (future value = present value × (1 + rate) ^ time); Babylonians, 2000 BC</li><li>Mass-energy equivalence equation, Einstein 1905</li></ul>
+			</details>
+		</section>
+		<section class="slide" id="slide-5" aria-labelledby="heading-5">
+			<h2 id="heading-5">What is <var>f</var> for...</h2>
+			<p>Artist = <var>f</var>(Motorhead, Metallica)</p>
+			<p>Spam = <var>f</var>(Email)</p>
+			<p>Italian = <var>f</var>(English)</p>
+			<details class="notes"><summary>Speaker notes</summary>
+				<ul><li>IBM researcher <a href="https://en.wikipedia.org/wiki/Frederick_Jelinek">Frederick Jelinek</a>, 1980s: “Every time I fire a linguist, the performance of the speech recognizer goes up.”</li></ul>
+			</details>
+		</section>
+		<section class="slide" id="slide-6" aria-labelledby="heading-6">
+			<h2 id="heading-6">What's Different?</h2>
+			<table><thead><tr><th>First</th><th>Second</th></tr></thead><tbody>
+				<tr><td>Sides of a Triangle</td><td>Music recommendation</td></tr>
+				<tr><td>Compound Interest</td><td>Spam Detection</td></tr>
+				<tr><td>Mass-energy</td><td>Translation</td></tr>
+			</tbody></table>
+			<details class="notes"><summary>Speaker notes</summary>
+				<p>First group: relatively simple relationships; there's a right answer; the answer stays the same over time.</p>
+				<p>Second group: complicated rules; different answers for different contexts (places, people); may constantly change, so <var>f</var> needs continual updates.</p>
+				<p>Aside: <cite>The Unreasonable Effectiveness of Data</cite>, 2010 Google research paper.</p>
+			</details>
+		</section>
+		<section class="slide" id="slide-7" aria-labelledby="heading-7">
+			<h2 id="heading-7">Machine Learning is...</h2>
+			<blockquote><p>...the science of getting computers to act without being explicitly programmed.</p></blockquote>
+			<cite><a href="https://en.wikipedia.org/wiki/Andrew_Ng">Andrew Ng</a> on <a href="https://coursera.com">Coursera</a></cite>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Andrew Ng is one of the founders of Coursera and wrote its first machine learning course.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-8" aria-labelledby="heading-8">
+			<h2 id="heading-8">Machine Learning is...</h2>
+			<p><var>f</var> = algorithm + computers + data</p>
+			<details class="notes"><summary>Speaker notes</summary>
+				<ul><li>Traditional programming involves humans writing rules, like the first examples.</li><li>Machine learning applies general techniques and computational power to derive rules from data.</li></ul>
+			</details>
+		</section>
+		<section class="slide" id="slide-9" aria-labelledby="heading-9">
+			<h2 id="heading-9">Classification</h2>
+			<p>Cat or Turnip?</p><img src="images/shelby.jpg" alt="Shelby the cat">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Two basic kinds of machine learning task.</li><li>Classification: is it a picture of a cat or a turnip?</li></ul></details>
+		</section>
+		<section class="slide" id="slide-10" aria-labelledby="heading-10">
+			<h2 id="heading-10">Regression</h2>
+			<p>How much is it worth?</p><img src="images/house-keyring.jpg" alt="A small house keyring">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>The other kind of task is regression.</li><li>Predict a number, like a house sale price.</li><li>Tiny house photo by <a href="https://unsplash.com/@tierramallorca">Tierra Mallorca</a> on Unsplash.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-11" aria-labelledby="heading-11">
+			<h2 id="heading-11">How Do Machines Learn?</h2>
+			<p>SalePrice = <var>f</var>(LotArea, TotalBsmtSF, ...)</p>
+			<table><thead><tr><th>SalePrice</th><th>LotArea</th><th>TotalBsmtSF</th></tr></thead><tbody>
+				<tr><td><strong>208500</strong></td><td>8450</td><td>856</td></tr><tr><td><strong>181500</strong></td><td>9600</td><td>1262</td></tr><tr><td><strong>223500</strong></td><td>11250</td><td>920</td></tr>
+			</tbody></table>
+			<details class="notes"><summary>Speaker notes</summary><ul><li><a href="https://www.kaggle.com/c/house-prices-advanced-regression-techniques">House prices dataset on Kaggle</a>.</li><li>It's just a spreadsheet.</li><li>ML training typically uses matrices: spreadsheets where every value must be a number.</li><li>The dataset has over 70 columns; domain knowledge helps pick these two.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-12" aria-labelledby="heading-12">
+			<h2 id="heading-12">In Earlier Terminology</h2>
+			<p><var>y</var> = <var>f</var>(<var>X</var>)</p>
+			<table><thead><tr><th>y</th><th>X<sub>1</sub></th><th>X<sub>2</sub></th></tr></thead><tbody>
+				<tr><td><strong>208500</strong></td><td>8450</td><td>856</td></tr><tr><td><strong>181500</strong></td><td>9600</td><td>1262</td></tr><tr><td><strong>223500</strong></td><td>11250</td><td>920</td></tr>
+			</tbody></table>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>In our earlier <var>y</var> = <var>f</var>(<var>x</var>) syntax, <var>x</var> is really a list of values, so use uppercase <var>X</var>.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-13" aria-labelledby="heading-13">
+			<h2 id="heading-13">Machine Learning Terms</h2>
+			<p>Target Variable = <var>f</var>(Feature, Feature, ...)</p>
+			<table><thead><tr><th>Target Variable</th><th>Feature</th><th>Feature</th></tr></thead><tbody>
+				<tr><td><strong>208500</strong></td><td>8450</td><td>856</td></tr><tr><td><strong>181500</strong></td><td>9600</td><td>1262</td></tr><tr><td><strong>223500</strong></td><td>11250</td><td>920</td></tr>
+			</tbody></table>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>The target variable is what we're trying to predict using features.</li><li>Features might be raw values; more often, feature engineering makes them more useful.</li><li>Rows may be referred to as “examples.”</li></ul></details>
+		</section>
+		<section class="slide" id="slide-14" aria-labelledby="heading-14">
+			<h2 id="heading-14">Machine Learning Workflow</h2>
+			<img src="images/ml-flow.png" alt="Machine learning workflow">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Examples are xs and ys that we already have.</li><li>The model is the <var>f</var> we learn.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-15" aria-labelledby="heading-15">
+			<h2 id="heading-15">Is Machine Learning Easy?</h2>
+			<div><img src="images/survey.jpg" alt="Surveying data"><img src="images/cleaning.jpg" alt="Cleaning data"><img src="images/training.jpg" alt="Training a model"></div>
+			<details class="notes"><summary>Speaker notes</summary><p>Getting data: where will you get what you need? Consider privacy and compliance.</p><p>Cleaning data: handle errors and missing data; datasets may be large (often not).</p><p>Training a model: choose the kind of model, consider explainability (e.g. finance, medicine), and engineer features to suit the model.</p></details>
+		</section>
+		<section class="slide" id="slide-16" aria-labelledby="heading-16">
+			<h2 id="heading-16">Linear Regression?</h2>
+			<img src="images/house_prices_linear_chart_noline.png" alt="House prices plotted against lot area">
+			<p>SalePrice = <var>f</var>(LotArea)</p>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Linear regression fits a line to data points: it learns an <var>f</var> between x and y.</li><li>Combine predictions for different features.</li><li>Guess where the best-fit line goes?</li></ul></details>
+		</section>
+		<section class="slide" id="slide-17" aria-labelledby="heading-17">
+			<h2 id="heading-17">Linear Regression?</h2>
+			<img src="images/house_prices_linear_chart.png" alt="A fitted line through house price data">
+			<p>SalePrice = 2(LotArea) + 158000</p>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Estimated sale price: <var>y</var> = 2(lot_area) + 158000.</li><li>The best-fit line minimises average error over all training data.</li><li>Not where you expected? Dense clusters of points are in the 100–200k sales price range.</li><li>Is this a good solution for a sale price prediction product? Maybe one feature isn't enough.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-18" aria-labelledby="heading-18">
+			<h2 id="heading-18">k-Nearest Neighbours?</h2>
+			<img src="images/top_plot_larger_text.png" alt="House price data plotted by features">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Add a second feature: basement area.</li><li>It's hard to visualise linear regression with a second feature, and we want to illustrate a second model, so use k-nearest neighbours.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-19" aria-labelledby="heading-19">
+			<h2 id="heading-19">k-Nearest Neighbours?</h2>
+			<img src="images/top_plot_larger_text_knn_example.png" alt="House data with a k-nearest-neighbours example">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Similar shaded points cluster together; average error should be much smaller than linear regression.</li><li>k-NN makes softer assumptions than linear regression but isn't practical with large datasets.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-20" aria-labelledby="heading-20">
+			<h2 id="heading-20">How Do They Do?</h2>
+			<table><thead><tr><th>Model</th><th>Details</th><th>MAE</th></tr></thead><tbody>
+				<tr><td>Linear Regression</td><td>1 feature</td><td>$57k</td></tr><tr><td>KNN</td><td>k=3, 2 features</td><td>$54k</td></tr><tr><td>Linear Regression</td><td>2 features</td><td>$46k</td></tr><tr><td>Linear Regression</td><td>10 features</td><td>$22k</td></tr>
+			</tbody></table>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>One feature: LotArea. Two: LotArea and TotalBsmtSF. Ten: all numeric features.</li><li>MAE = mean average error.</li><li>MAE is one metric; it may or may not suit a specific use case.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-21" aria-labelledby="heading-21">
+			<h2 id="heading-21">Is Machine Learning Easy?</h2>
+			<div><img src="images/survey.jpg" alt="Surveying data"><img src="images/cleaning.jpg" alt="Cleaning data"><img src="images/training.jpg" alt="Training a model"><img src="images/human-robot.jpg" alt="Human and robot"><img src="images/bias.jpg" alt="Bias"></div>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Deploying: don't bankrupt or fall over (performance and measurement); don't get worse (iteration and evaluation).</li><li>Ethics and explainability.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-22" aria-labelledby="heading-22">
+			<h2 id="heading-22">Is Machine Learning Easy?</h2><h3>Ask Microsoft...</h3>
+			<img src="images/taytweets.png" alt="Tweets from Microsoft's Tay chatbot">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>March 23rd, 2016.</li><li>16 hours to takedown.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-23" aria-labelledby="heading-23">
+			<h2 id="heading-23">Is Machine Learning Easy?</h2><h3>Ask Niantic...</h3>
+			<img src="images/pokemon.png" alt="Pokémon Go example">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>2016 story.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-24" aria-labelledby="heading-24">
+			<h2 id="heading-24">Is Machine Learning Easy?</h2><h3>Ask Amazon...</h3>
+			<img src="images/amazon-hr-ai.png" alt="Amazon hiring AI example">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>2018 story.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-25" aria-labelledby="heading-25">
+			<h2 id="heading-25">Music Recommender (Poll)</h2>
+			<img src="images/listening_to_music.jpg" alt="Person listening to music">
+			<p>When confidence is low...</p><ul><li>Play it anyway?</li><li>Stop?</li></ul>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>You are building an intelligent track autoplay feature.</li><li>Each next-track prediction has high or low confidence.</li><li>If confidence is low, should the service play it anyway or stop and let the user choose?</li><li>Photo by <a href="https://unsplash.com/@planeteelevene">Muhammadtaha Ibrahim Ma'aji</a> on Unsplash.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-26" aria-labelledby="heading-26">
+			<h2 id="heading-26">Cancer Screener (Poll)</h2>
+			<img src="images/x-ray.jpg" alt="X-ray image">
+			<p>When confidence is low...</p><ul><li>Diagnose?</li><li>Defer to human expert?</li></ul>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>You are building a cancer detector for screening.</li><li>Each cancer/not-cancer prediction has high or low confidence.</li><li>What should happen when a cancer prediction has low confidence (potential false positive)? What about a not-cancer prediction (potential false negative)?</li><li>What to do depends on context, especially potential errors.</li><li>Photo by <a href="https://unsplash.com/@owenbeard">Owen Beard</a> on Unsplash.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-27" aria-labelledby="heading-27">
+			<h2 id="heading-27">So Cheat!</h2><img src="images/insert-coin.jpg" alt="Insert coin">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Cognitive services.</li><li>Pre-built models.</li><li>My example.</li><li>Products built around the workflow help you get data, train, evaluate and deploy.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-28" aria-labelledby="heading-28">
+			<h2 id="heading-28">Build-Your-Own Support</h2>
+			<figure><img src="images/google_automl.png" alt="Google AutoML"><figcaption>Google AutoML</figcaption></figure>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>AWS SageMaker.</li><li>Google AutoML.</li><li>Azure Machine Learning Studio.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-29" aria-labelledby="heading-29">
+			<h2 id="heading-29">Canned Models as a Service</h2>
+			<ul><li>Images</li><li>Videos</li><li>Translation</li><li>Transcription</li><li>Dialogue</li><li>...more and growing</li></ul>
+			<details class="notes"><summary>Speaker notes</summary>
+				<ul><li>Also known as AI Services or Cognitive Services.</li><li>Image processing: find faces, transcribe text, moderation, handwriting.</li><li>Videos: detect objects and landmarks; translation; transcription (speech to text); dialogue.</li><li>You don't have to find and analyse your own data, figure out how to train and evaluate, or operationalise.</li><li>Avoid many costs and risks.</li><li>On-prem: Machine Box.</li></ul>
+			</details>
+		</section>
+		<section class="slide" id="slide-30" aria-labelledby="heading-30">
+			<h2 id="heading-30">Example: Google Image API</h2><img src="images/google_image_api_example.png" alt="Google Image API identifying gloves">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Detected gloves in the image.</li><li>Can also detect logos and colour schemes.</li><li><a href="https://cloud.google.com/vision/docs/drag-and-drop">Google Image API demo</a>.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-31" aria-labelledby="heading-31">
+			<h2 id="heading-31">Startup Anecdote - 2017</h2><p>The fashion app...</p>
+			<div><img src="images/fashion.jpg" alt="Fashion"><span> + </span><img src="images/clothing_label.png" alt="Clothing label"></div>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Fashion photo by <a href="https://unsplash.com/@ishamkrb">Isham Krb</a> on Unsplash.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-32" aria-labelledby="heading-32">
+			<h2 id="heading-32">Anecdote Catchup 2020</h2><img src="images/lens.png" alt="Google Lens">
+		</section>
+		<section class="slide" id="slide-33" aria-labelledby="heading-33">
+			<h2 id="heading-33">Care Needed</h2><img src="images/not-gorillas.png" alt="Image recognition bias example">
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Canned models aren't perfect.</li><li>They can carry unwanted biases in the data.</li><li>Design well to avoid creepiness.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-34" aria-labelledby="heading-34">
+			<h2 id="heading-34">Fairness, Ethics and Harm</h2>
+			<p>Automated image upscaling with PULSE</p>
+			<div><img src="images/obama.png" alt="Original pixelated image"><img src="images/not-obama.png" alt="Upscaled image"></div>
+			<p>Covered on <a href="https://www.theverge.com/21298762/face-depixelizer-ai-machine-learning-tool-pulse-stylegan-obama-bias">theverge.com</a>, June 2020</p>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>The pixelated image is Barack Obama.</li><li>The upscaled image doesn't recognise his skin colour and physical characteristics.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-35" aria-labelledby="heading-35">
+			<h2 id="heading-35">Reading - Fairness, Ethics and Harm</h2>
+			<p>Timnit Gebru, Emily Denton<br><a href="https://sites.google.com/view/fatecv-tutorial/schedule">Harm and Ethics Tutorial</a></p>
+			<p><a href="https://developer.ibm.com/technologies/artificial-intelligence/projects/ai-fairness-360/">IBM Fairness 360</a> (open source bias &amp; fairness toolkit)</p>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Classifying people by gender, age or “race” should raise alarm bells.</li><li>Facial recognition is a focus for harmful uses.</li><li>The tutorial mentions many other resources.</li></ul></details>
+		</section>
+		<section class="slide" id="slide-36" aria-labelledby="heading-36">
+			<h2 id="heading-36">Recap</h2>
+			<ul><li>Why machine learning</li><li>Machine learning workflow</li><li>Linear regression and k-nearest neighbours</li><li>Machine learning challenges</li><li>You were the product owner</li><li>Cognitive and ML services</li><li>Ethics, bias, fairness and harm</li></ul>
+		</section>
+		<section class="slide" id="slide-37" aria-labelledby="heading-37">
+			<h2 id="heading-37">More Reading</h2>
+			<div class="small" style="text-align: left">
+				<a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/35179.pdf">The Unreasonable Effectiveness of Data</a><br>
+				<a href="https://machinelearningmastery.com/linear-regression-for-machine-learning/">Linear Regression</a>, <a href="https://machinelearningmastery.com/k-nearest-neighbors-for-machine-learning/">k-Nearest Neighbour</a>, <a href="https://machinelearningmastery.com/classification-and-regression-trees-for-machine-learning/">Decision Trees</a> at <a href="https://machinelearningmastery.com">machinelearningmastery.com</a><br>
+				<a href="https://changelog.com/practicalai">Practical AI</a> &amp; <a href="https://dataskeptic.com/">Data Skeptic</a> (podcasts)<br>
+				<a href="https://kaggle.com">kaggle.com</a> (datasets &amp; kernels, Python &amp; R)<br>
+				<a href="https://coursera.com">coursera.com</a> et al. (free online courseware)<br>
+				<a href="https://azure.microsoft.com/en-gb/services/machine-learning/">Azure ML</a> and <a href="https://docs.microsoft.com/en-us/azure/machine-learning/algorithm-cheat-sheet">algorithm cheat sheet</a>, <a href="https://cloud.google.com/products/ai">Google AI</a>, <a href="https://aws.amazon.com/machine-learning/">AWS Cognitive Services</a><br>
+				<a href="https://machinebox.io/">Machine Box</a> (pre-trained models in Docker containers)<br>
+				<a href="https://brabster.github.io/talk-ml-intro">This slide deck and notes</a>
+			</div>
+			<hr><footer><a href="https://twitter.com/brabster">@brabster</a> | <a href="https://tempered.works">https://tempered.works</a></footer>
+			<details class="notes"><summary>Speaker notes</summary><ul><li>Thanks to Equal Experts for arranging and supporting this session.</li></ul></details>
+		</section>
+	</main>
+	<nav class="controls" aria-label="Slide navigation">
+		<button type="button" id="previous" aria-label="Previous slide">←</button>
+		<span id="slide-count" aria-live="polite"></span>
+		<button type="button" id="next" aria-label="Next slide">→</button>
+	</nav>
 	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			navigationMode: "linear",
-			hash: true,
-			pdfSeparateFragments: false,
-			showNotes: 'separate-page',
-			// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMath],
-			math: {
-				mathjax: 'https://cdn.jsdelivr.net/gh/mathjax/mathjax@2.7.8/MathJax.js',
-				config: 'TeX-AMS_HTML-full',
-				// pass other options into `MathJax.Hub.Config()`
-				TeX: { Macros: { RR: "{\\bf R}" } }
-			}
-		});
+		const slides = [...document.querySelectorAll('.slide')];
+		const previous = document.querySelector('#previous');
+		const next = document.querySelector('#next');
+		const count = document.querySelector('#slide-count');
+		let current = 0;
 
-		Reveal.configure({
-			keyboard: {
-				81: function () {
-					Reveal.configure({ showNotes: false });
-				},
-				87: function () {
-					Reveal.configure({ showNotes: true });
-				}
+		function showSlide(index, updateHash = true) {
+			current = Math.max(0, Math.min(index, slides.length - 1));
+			count.textContent = `${current + 1} / ${slides.length}`;
+			previous.disabled = current === 0;
+			next.disabled = current === slides.length - 1;
+			if (updateHash) history.replaceState(null, '', `#${slides[current].id}`);
+		}
+
+		previous.addEventListener('click', () => slides[current - 1].scrollIntoView({ behavior: 'smooth' }));
+		next.addEventListener('click', () => slides[current + 1].scrollIntoView({ behavior: 'smooth' }));
+		window.addEventListener('keydown', event => {
+			if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('a, button, details, summary')) return;
+			if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+				event.preventDefault();
+				if (current < slides.length - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+			} else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+				event.preventDefault();
+				if (current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+			} else if (event.key === 'Home') {
+				slides[0].scrollIntoView({ behavior: 'smooth' });
+			} else if (event.key === 'End') {
+				slides[slides.length - 1].scrollIntoView({ behavior: 'smooth' });
 			}
 		});
+		const observer = new IntersectionObserver(entries => {
+			const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+			if (visible) showSlide(slides.indexOf(visible.target));
+		}, { threshold: [0.25, 0.5, 0.75] });
+		slides.forEach(slide => observer.observe(slide));
+		const initialSlide = slides.findIndex(slide => `#${slide.id}` === location.hash);
+		if (initialSlide > 0) slides[initialSlide].scrollIntoView();
+		showSlide(Math.max(0, initialSlide), false);
 	</script>
 </body>
-
 </html>
