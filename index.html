@@ -14,6 +14,9 @@
 		}
 		* { box-sizing: border-box; }
 		html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+		}
 		body { margin: 0; }
 		.slides {
 			--frame-width: min(100vw, 177.7778svh);
@@ -372,26 +375,26 @@
 
 		previous.addEventListener('click', () => {
 			if (hidePreviousFragment()) showSlide(current, false);
-			else if (current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+			else if (current > 0) slides[current - 1].scrollIntoView();
 		});
 		next.addEventListener('click', () => {
 			if (revealNextFragment()) showSlide(current, false);
-			else if (current < slides.length - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+			else if (current < slides.length - 1) slides[current + 1].scrollIntoView();
 		});
 		window.addEventListener('keydown', event => {
 			if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('a, details, summary') || (event.key === ' ' && event.target.closest('button'))) return;
 			if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
 				event.preventDefault();
-				if (!revealNextFragment() && current < slides.length - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+				if (!revealNextFragment() && current < slides.length - 1) slides[current + 1].scrollIntoView();
 				else showSlide(current, false);
 			} else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
 				event.preventDefault();
-				if (!hidePreviousFragment() && current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+				if (!hidePreviousFragment() && current > 0) slides[current - 1].scrollIntoView();
 				else showSlide(current, false);
 			} else if (event.key === 'Home') {
-				slides[0].scrollIntoView({ behavior: 'smooth' });
+				slides[0].scrollIntoView();
 			} else if (event.key === 'End') {
-				slides[slides.length - 1].scrollIntoView({ behavior: 'smooth' });
+				slides[slides.length - 1].scrollIntoView();
 			}
 		});
 		const observer = new IntersectionObserver(() => {
