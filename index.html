@@ -29,6 +29,8 @@
 			scroll-margin-top: 0;
 		}
 		.slide + .slide { border-top: 1px solid #444; }
+		.js .fragment { visibility: hidden; opacity: 0; transition: opacity .2s ease; }
+		.js .fragment.revealed { visibility: visible; opacity: 1; }
 		h1, h2, h3 { line-height: 1.15; text-transform: uppercase; }
 		h1 { font-size: clamp(2rem, 7vw, 4.5rem); }
 		h2 { font-size: clamp(1.8rem, 5vw, 3.25rem); }
@@ -94,28 +96,28 @@
 			<h2 id="heading-3">User's Manual</h2>
 			<ul>
 				<li>Pop any questions 🤔 for the end in “Q and A”</li>
-				<li>Use the raise hand 👋 function to answer questions</li>
-				<li>There will be two polls 🗳 🗳 towards the end</li>
+				<li class="fragment">Use the raise hand 👋 function to answer questions</li>
+				<li class="fragment">There will be two polls 🗳 🗳 towards the end</li>
 			</ul>
 			<hr>
 			<footer><a href="https://twitter.com/brabster">@brabster</a> | <a href="https://tempered.works">https://tempered.works</a></footer>
 		</section>
 		<section class="slide" id="slide-4" aria-labelledby="heading-4">
 			<h2 id="heading-4">Before Machine Learning</h2>
-			<p><var>a</var><sup>2</sup> = <var>b</var><sup>2</sup> + <var>c</var><sup>2</sup></p>
-			<p><var>FV</var> = <var>PV</var> × (1 + <var>r</var>)<sup>n</sup></p>
-			<p><var>E</var> = <var>mc</var><sup>2</sup></p>
+			<p class="fragment"><var>a</var><sup>2</sup> = <var>b</var><sup>2</sup> + <var>c</var><sup>2</sup></p>
+			<p class="fragment"><var>FV</var> = <var>PV</var> × (1 + <var>r</var>)<sup>n</sup></p>
+			<p class="fragment"><var>E</var> = <var>mc</var><sup>2</sup></p>
 			<hr>
-			<p style="font-size: 2em"><var>y</var> = <var>f</var>(<var>x</var>)</p>
+			<p class="fragment" style="font-size: 2em"><var>y</var> = <var>f</var>(<var>x</var>)</p>
 			<details class="notes"><summary>Speaker notes</summary>
 				<ul><li>Pythagoras, 500 BC</li><li>Compound interest equation (future value = present value × (1 + rate) ^ time); Babylonians, 2000 BC</li><li>Mass-energy equivalence equation, Einstein 1905</li></ul>
 			</details>
 		</section>
 		<section class="slide" id="slide-5" aria-labelledby="heading-5">
 			<h2 id="heading-5">What is <var>f</var> for...</h2>
-			<p>Artist = <var>f</var>(Motorhead, Metallica)</p>
-			<p>Spam = <var>f</var>(Email)</p>
-			<p>Italian = <var>f</var>(English)</p>
+			<p class="fragment">Artist = <var>f</var>(Motorhead, Metallica)</p>
+			<p class="fragment">Spam = <var>f</var>(Email)</p>
+			<p class="fragment">Italian = <var>f</var>(English)</p>
 			<details class="notes"><summary>Speaker notes</summary>
 				<ul><li>IBM researcher <a href="https://en.wikipedia.org/wiki/Frederick_Jelinek">Frederick Jelinek</a>, 1980s: “Every time I fire a linguist, the performance of the speech recognizer goes up.”</li></ul>
 			</details>
@@ -187,7 +189,7 @@
 		</section>
 		<section class="slide" id="slide-15" aria-labelledby="heading-15">
 			<h2 id="heading-15">Is Machine Learning Easy?</h2>
-			<div><img src="images/survey.jpg" alt="Surveying data"><img src="images/cleaning.jpg" alt="Cleaning data"><img src="images/training.jpg" alt="Training a model"></div>
+			<div><img class="fragment" src="images/survey.jpg" alt="Surveying data"><img class="fragment" src="images/cleaning.jpg" alt="Cleaning data"><img class="fragment" src="images/training.jpg" alt="Training a model"></div>
 			<details class="notes"><summary>Speaker notes</summary><p>Getting data: where will you get what you need? Consider privacy and compliance.</p><p>Cleaning data: handle errors and missing data; datasets may be large (often not).</p><p>Training a model: choose the kind of model, consider explainability (e.g. finance, medicine), and engineer features to suit the model.</p></details>
 		</section>
 		<section class="slide" id="slide-16" aria-labelledby="heading-16">
@@ -221,22 +223,22 @@
 		</section>
 		<section class="slide" id="slide-21" aria-labelledby="heading-21">
 			<h2 id="heading-21">Is Machine Learning Easy?</h2>
-			<div><img src="images/survey.jpg" alt="Surveying data"><img src="images/cleaning.jpg" alt="Cleaning data"><img src="images/training.jpg" alt="Training a model"><img src="images/human-robot.jpg" alt="Human and robot"><img src="images/bias.jpg" alt="Bias"></div>
+			<div><img src="images/survey.jpg" alt="Surveying data"><img src="images/cleaning.jpg" alt="Cleaning data"><img src="images/training.jpg" alt="Training a model"><img class="fragment" src="images/human-robot.jpg" alt="Human and robot"><img class="fragment" src="images/bias.jpg" alt="Bias"></div>
 			<details class="notes"><summary>Speaker notes</summary><ul><li>Deploying: don't bankrupt or fall over (performance and measurement); don't get worse (iteration and evaluation).</li><li>Ethics and explainability.</li></ul></details>
 		</section>
 		<section class="slide" id="slide-22" aria-labelledby="heading-22">
 			<h2 id="heading-22">Is Machine Learning Easy?</h2><h3>Ask Microsoft...</h3>
-			<img src="images/taytweets.png" alt="Tweets from Microsoft's Tay chatbot">
+			<img class="fragment" src="images/taytweets.png" alt="Tweets from Microsoft's Tay chatbot">
 			<details class="notes"><summary>Speaker notes</summary><ul><li>March 23rd, 2016.</li><li>16 hours to takedown.</li></ul></details>
 		</section>
 		<section class="slide" id="slide-23" aria-labelledby="heading-23">
 			<h2 id="heading-23">Is Machine Learning Easy?</h2><h3>Ask Niantic...</h3>
-			<img src="images/pokemon.png" alt="Pokémon Go example">
+			<img class="fragment" src="images/pokemon.png" alt="Pokémon Go example">
 			<details class="notes"><summary>Speaker notes</summary><ul><li>2016 story.</li></ul></details>
 		</section>
 		<section class="slide" id="slide-24" aria-labelledby="heading-24">
 			<h2 id="heading-24">Is Machine Learning Easy?</h2><h3>Ask Amazon...</h3>
-			<img src="images/amazon-hr-ai.png" alt="Amazon hiring AI example">
+			<img class="fragment" src="images/amazon-hr-ai.png" alt="Amazon hiring AI example">
 			<details class="notes"><summary>Speaker notes</summary><ul><li>2018 story.</li></ul></details>
 		</section>
 		<section class="slide" id="slide-25" aria-labelledby="heading-25">
@@ -280,13 +282,13 @@
 			<h2 id="heading-32">Anecdote Catchup 2020</h2><img src="images/lens.png" alt="Google Lens">
 		</section>
 		<section class="slide" id="slide-33" aria-labelledby="heading-33">
-			<h2 id="heading-33">Care Needed</h2><img src="images/not-gorillas.png" alt="Image recognition bias example">
+			<h2 id="heading-33">Care Needed</h2><img class="fragment" src="images/not-gorillas.png" alt="Image recognition bias example">
 			<details class="notes"><summary>Speaker notes</summary><ul><li>Canned models aren't perfect.</li><li>They can carry unwanted biases in the data.</li><li>Design well to avoid creepiness.</li></ul></details>
 		</section>
 		<section class="slide" id="slide-34" aria-labelledby="heading-34">
 			<h2 id="heading-34">Fairness, Ethics and Harm</h2>
 			<p>Automated image upscaling with PULSE</p>
-			<div><img src="images/obama.png" alt="Original pixelated image"><img src="images/not-obama.png" alt="Upscaled image"></div>
+			<div><img src="images/obama.png" alt="Original pixelated image"><img class="fragment" src="images/not-obama.png" alt="Upscaled image"></div>
 			<p>Covered on <a href="https://www.theverge.com/21298762/face-depixelizer-ai-machine-learning-tool-pulse-stylegan-obama-bias">theverge.com</a>, June 2020</p>
 			<details class="notes"><summary>Speaker notes</summary><ul><li>The pixelated image is Barack Obama.</li><li>The upscaled image doesn't recognise his skin colour and physical characteristics.</li></ul></details>
 		</section>
@@ -322,30 +324,57 @@
 		<button type="button" id="next" aria-label="Next slide">→</button>
 	</nav>
 	<script>
+		document.documentElement.classList.add('js');
 		const slides = [...document.querySelectorAll('.slide')];
 		const previous = document.querySelector('#previous');
 		const next = document.querySelector('#next');
 		const count = document.querySelector('#slide-count');
 		let current = 0;
 
+		function fragments() {
+			return [...slides[current].querySelectorAll('.fragment')];
+		}
+
+		function revealNextFragment() {
+			const fragment = fragments().find(item => !item.classList.contains('revealed'));
+			if (!fragment) return false;
+			fragment.classList.add('revealed');
+			return true;
+		}
+
+		function hidePreviousFragment() {
+			const fragment = fragments().reverse().find(item => item.classList.contains('revealed'));
+			if (!fragment) return false;
+			fragment.classList.remove('revealed');
+			return true;
+		}
+
 		function showSlide(index, updateHash = true) {
 			current = Math.max(0, Math.min(index, slides.length - 1));
 			count.textContent = `${current + 1} / ${slides.length}`;
-			previous.disabled = current === 0;
-			next.disabled = current === slides.length - 1;
+			previous.disabled = current === 0 && !fragments().some(item => item.classList.contains('revealed'));
+			next.disabled = current === slides.length - 1 && fragments().every(item => item.classList.contains('revealed'));
 			if (updateHash) history.replaceState(null, '', `#${slides[current].id}`);
 		}
 
-		previous.addEventListener('click', () => slides[current - 1].scrollIntoView({ behavior: 'smooth' }));
-		next.addEventListener('click', () => slides[current + 1].scrollIntoView({ behavior: 'smooth' }));
+		previous.addEventListener('click', () => {
+			if (hidePreviousFragment()) showSlide(current, false);
+			else if (current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+		});
+		next.addEventListener('click', () => {
+			if (revealNextFragment()) showSlide(current, false);
+			else if (current < slides.length - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+		});
 		window.addEventListener('keydown', event => {
 			if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('a, button, details, summary')) return;
 			if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
 				event.preventDefault();
-				if (current < slides.length - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+				if (!revealNextFragment() && current < slides.length - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+				else showSlide(current, false);
 			} else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
 				event.preventDefault();
-				if (current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+				if (!hidePreviousFragment() && current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+				else showSlide(current, false);
 			} else if (event.key === 'Home') {
 				slides[0].scrollIntoView({ behavior: 'smooth' });
 			} else if (event.key === 'End') {
