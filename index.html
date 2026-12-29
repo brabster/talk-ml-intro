@@ -155,7 +155,7 @@
 			<p class="fragment">Artist = <var>f</var>(Motorhead, Metallica)</p>
 			<p class="fragment">Spam = <var>f</var>(Email)</p>
 			<p class="fragment">Italian = <var>f</var>(English)</p>
-			<div class="captions"><p class="fragment">What would the function look like for recommending music, detecting spam or translating English into Italian?</p><p class="fragment">Writing all those rules by hand is difficult. Could we learn them from examples instead?</p></div>
+			<div class="captions"><p class="fragment">What would the function look like for recommending music, detecting spam or translating English into Italian?</p><p class="fragment">Writing all those rules by hand is difficult. Could we learn them from examples instead?</p><p class="fragment"><strong>December 2026 update:</strong> Language models can translate and generate text from context, but fluent output can still be wrong.</p></div>
 		</section>
 		<section class="slide" id="slide-6" aria-labelledby="heading-6">
 			<h2 id="heading-6">What's Different?</h2>
@@ -175,7 +175,7 @@
 		<section class="slide" id="slide-8" aria-labelledby="heading-8">
 			<h2 id="heading-8">Machine Learning is...</h2>
 			<p><var>f</var> = algorithm + computers + data</p>
-			<div class="captions"><p class="fragment">In traditional programming, people write the rules. Machine learning uses algorithms and computing power to learn a useful function from data.</p></div>
+			<div class="captions"><p class="fragment">In traditional programming, people write the rules. Machine learning uses algorithms and computing power to learn a useful function from data.</p><p class="fragment"><strong>December 2026 update:</strong> A language model also learns from data, but its learned function can generate a sequence of words rather than a single number.</p></div>
 		</section>
 		<section class="slide" id="slide-9" aria-labelledby="heading-9">
 			<h2 id="heading-9">Classification</h2>
@@ -214,7 +214,7 @@
 		<section class="slide" id="slide-14" aria-labelledby="heading-14">
 			<h2 id="heading-14">Machine Learning Workflow</h2>
 			<img src="images/ml-flow.png" alt="Machine learning workflow">
-			<div class="captions"><p class="fragment">We train using examples whose inputs and targets are already known. The resulting model is the function <var>f</var> we learn.</p></div>
+			<div class="captions"><p class="fragment">We train using examples whose inputs and targets are already known. The resulting model is the function <var>f</var> we learn.</p><p class="fragment"><strong>December 2026 update:</strong> Many language models are pretrained by predicting the next token in text: the text itself supplies the target. Further training can shape their behaviour.</p></div>
 		</section>
 		<section class="slide" id="slide-15" aria-labelledby="heading-15">
 			<h2 id="heading-15">Is Machine Learning Easy?</h2>
@@ -231,7 +231,7 @@
 			<h2 id="heading-17">Linear Regression?</h2>
 			<img src="images/house_prices_linear_chart.png" alt="A fitted line through house price data">
 			<p>SalePrice = 2(LotArea) + 158000</p>
-			<div class="captions"><p class="fragment">This is the best-fit line for our one-feature model: price equals twice the lot area plus 158,000. But it doesn't look like the line you might draw by eye through the data.</p><p class="fragment">Minimising error across these training examples doesn't guarantee a useful estimate for a new, unseen house. With prices clustered around 100–200k, this line may be a poor predictor; perhaps lot area alone isn't enough.</p></div>
+			<div class="captions"><p class="fragment">This is the best-fit line for our one-feature model: price equals twice the lot area plus 158,000. But it doesn't look like the line you might draw by eye through the data.</p><p class="fragment">Minimising error across these training examples doesn't guarantee a useful estimate for a new, unseen house. With prices clustered around 100–200k, this line may be a poor predictor; perhaps lot area alone isn't enough.</p><p class="fragment"><strong>December 2026 update:</strong> The same question applies to AI assistants: success on familiar examples doesn't guarantee useful answers on new tasks.</p></div>
 		</section>
 		<section class="slide" id="slide-18" aria-labelledby="heading-18">
 			<h2 id="heading-18">k-Nearest Neighbours?</h2>
@@ -248,17 +248,17 @@
 			<table><thead><tr><th>Model</th><th>Details</th><th>MAE</th></tr></thead><tbody>
 				<tr><td>Linear Regression</td><td>1 feature</td><td>$57k</td></tr><tr><td>KNN</td><td>k=3, 2 features</td><td>$54k</td></tr><tr><td>Linear Regression</td><td>2 features</td><td>$46k</td></tr><tr><td>Linear Regression</td><td>10 features</td><td>$22k</td></tr>
 			</tbody></table>
-			<div class="captions"><p class="fragment">Here we compare mean absolute error (MAE): the average size of the prediction errors. Lower is better on this measure.</p><p class="fragment">Adding features improves these results, but the right metric and evaluation depend on the product and its use case.</p></div>
+			<div class="captions"><p class="fragment">Here we compare mean absolute error (MAE): the average size of the prediction errors. Lower is better on this measure.</p><p class="fragment">Adding features improves these results, but the right metric and evaluation depend on the product and its use case.</p><p class="fragment"><strong>December 2026 update:</strong> For an AI assistant or agent, evaluate representative held-out tasks as well as outputs: did the answer or completed action meet the user's goal?</p></div>
 		</section>
 		<section class="slide" id="slide-21" aria-labelledby="heading-21">
 			<h2 id="heading-21">Is Machine Learning Easy?</h2>
 			<div><img src="images/survey.jpg" alt="Surveying data"><img src="images/cleaning.jpg" alt="Cleaning data"><img src="images/training.jpg" alt="Training a model"><img class="fragment" src="images/human-robot.jpg" alt="Human and robot"><img class="fragment" src="images/bias.jpg" alt="Bias"></div>
-			<div class="captions"><p class="fragment">Deployment brings more questions: will the system perform reliably and affordably, and how will we measure and improve it?</p><p class="fragment">We must also consider explainability, ethics and the people affected by its decisions.</p></div>
+			<div class="captions"><p class="fragment">Deployment brings more questions: will the system perform reliably and affordably, and how will we measure and improve it?</p><p class="fragment">We must also consider explainability, ethics and the people affected by its decisions.</p><p class="fragment"><strong>December 2026 update:</strong> An agent using tools needs limited permissions, monitoring, recovery from errors and approval before consequential actions.</p></div>
 		</section>
 		<section class="slide" id="slide-22" aria-labelledby="heading-22">
 			<h2 id="heading-22">Is Machine Learning Easy?</h2><h3>Ask Microsoft...</h3>
 			<img class="fragment" src="images/taytweets.png" alt="Tweets from Microsoft's Tay chatbot">
-			<div class="captions"><p class="fragment">Microsoft launched the Tay chatbot on 23 March 2016 and took it down roughly 16 hours later after it produced offensive posts.</p><p class="fragment">A system interacting with people needs safeguards and ongoing monitoring, not just a successful launch.</p></div>
+			<div class="captions"><p class="fragment">Microsoft launched the Tay chatbot on 23 March 2016 and took it down roughly 16 hours later after it produced offensive posts.</p><p class="fragment">A system interacting with people needs safeguards and ongoing monitoring, not just a successful launch.</p><p class="fragment"><strong>December 2026 update:</strong> Modern agents can encounter untrusted text that tries to redirect them. Treat external content as data, and limit what the agent is permitted to do.</p></div>
 		</section>
 		<section class="slide" id="slide-23" aria-labelledby="heading-23">
 			<h2 id="heading-23">Is Machine Learning Easy?</h2><h3>Ask Niantic...</h3>
@@ -274,31 +274,31 @@
 			<h2 id="heading-25">Music Recommender</h2>
 			<img src="images/listening_to_music.jpg" alt="Person listening to music">
 			<p>When confidence is low...</p><ul><li>Play it anyway?</li><li>Stop?</li></ul>
-			<div class="captions"><p class="fragment">Imagine you're building a music autoplay feature. Each next-track recommendation comes with a degree of confidence.</p><p class="fragment">If confidence is low, would you play it anyway or stop and let the listener choose? Consider the cost of a wrong choice.</p><p class="fragment">Photo by <a href="https://unsplash.com/@planeteelevene">Muhammadtaha Ibrahim Ma'aji</a> on Unsplash.</p></div>
+			<div class="captions"><p class="fragment">Imagine you're building a music autoplay feature. Each next-track recommendation comes with a degree of confidence.</p><p class="fragment">If confidence is low, would you play it anyway or stop and let the listener choose? Consider the cost of a wrong choice.</p><p class="fragment">Photo by <a href="https://unsplash.com/@planeteelevene">Muhammadtaha Ibrahim Ma'aji</a> on Unsplash.</p><p class="fragment"><strong>December 2026 update:</strong> An agent recommending a song might act autonomously; an action with greater consequences may need a person's approval.</p></div>
 		</section>
 		<section class="slide" id="slide-26" aria-labelledby="heading-26">
 			<h2 id="heading-26">Cancer Screener</h2>
 			<img src="images/x-ray.jpg" alt="X-ray image">
 			<p>When confidence is low...</p><ul><li>Diagnose?</li><li>Defer to human expert?</li></ul>
-			<div class="captions"><p class="fragment">Now imagine a cancer screening system. What should happen when its prediction has low confidence?</p><p class="fragment">Consider both a false positive and a missed cancer. The consequences are very different from an unwanted song, so the response may be different too.</p><p class="fragment">Photo by <a href="https://unsplash.com/@owenbeard">Owen Beard</a> on Unsplash.</p></div>
+			<div class="captions"><p class="fragment">Now imagine a cancer screening system. What should happen when its prediction has low confidence?</p><p class="fragment">Consider both a false positive and a missed cancer. The consequences are very different from an unwanted song, so the response may be different too.</p><p class="fragment">Photo by <a href="https://unsplash.com/@owenbeard">Owen Beard</a> on Unsplash.</p><p class="fragment"><strong>December 2026 update:</strong> Human oversight alone doesn't make a high-stakes AI system safe: the whole clinical workflow needs validation and clear responsibility.</p></div>
 		</section>
 		<section class="slide" id="slide-27" aria-labelledby="heading-27">
 			<h2 id="heading-27">So Cheat!</h2><img src="images/insert-coin.jpg" alt="Insert coin">
-			<div class="captions"><p class="fragment">You don't always have to build a model from scratch. Pre-built models and managed services can do some of the work for you.</p><p class="fragment">Other products support the workflow of gathering data, training, evaluating and deploying your own model.</p></div>
+			<div class="captions"><p class="fragment">You don't always have to build a model from scratch. Pre-built models and managed services can do some of the work for you.</p><p class="fragment">Other products support the workflow of gathering data, training, evaluating and deploying your own model.</p><p class="fragment"><strong>December 2026 update:</strong> You can build an assistant around a pretrained foundation model rather than train a model from scratch.</p></div>
 		</section>
 		<section class="slide" id="slide-28" aria-labelledby="heading-28">
 			<h2 id="heading-28">Build-Your-Own Support</h2>
 			<figure><img src="images/google_automl.png" alt="Google AutoML"><figcaption>Google AutoML</figcaption></figure>
-			<div class="captions"><p class="fragment">Examples of build-your-own support include AWS SageMaker, Google AutoML and Azure Machine Learning.</p></div>
+			<div class="captions"><p class="fragment">Examples of build-your-own support include AWS SageMaker, Google AutoML and Azure Machine Learning.</p><p class="fragment"><strong>December 2026 update:</strong> For foundation models, teams can also adapt an existing model or provide relevant context at runtime instead of building one from scratch.</p></div>
 		</section>
 		<section class="slide" id="slide-29" aria-labelledby="heading-29">
 			<h2 id="heading-29">Canned Models as a Service</h2>
 			<ul><li>Images</li><li>Videos</li><li>Translation</li><li>Transcription</li><li>Dialogue</li><li>...more and growing</li></ul>
-			<div class="captions"><p class="fragment">Pre-trained AI or cognitive services offer capabilities such as recognising text in images, detecting objects in video, transcription and translation.</p><p class="fragment">They can reduce the work of collecting data, training and operating a model, but you still need to evaluate whether the service is suitable for your use.</p></div>
+			<div class="captions"><p class="fragment">Pre-trained AI or cognitive services offer capabilities such as recognising text in images, detecting objects in video, transcription and translation.</p><p class="fragment">They can reduce the work of collecting data, training and operating a model, but you still need to evaluate whether the service is suitable for your use.</p><p class="fragment"><strong>December 2026 update:</strong> Foundation-model APIs can generate text, code or images. An application can also retrieve relevant documents and give them to a model as context.</p></div>
 		</section>
 		<section class="slide" id="slide-30" aria-labelledby="heading-30">
 			<h2 id="heading-30">Example: Google Image API</h2><img src="images/google_image_api_example.png" alt="Google Image API identifying gloves">
-			<div class="captions"><p class="fragment">In this example, Google's image service identifies gloves. It can also detect things such as logos and colours.</p><p class="fragment">You can explore the <a href="https://cloud.google.com/vision/docs/drag-and-drop">Google Image API demo</a> yourself.</p></div>
+			<div class="captions"><p class="fragment">In this example, Google's image service identifies gloves. It can also detect things such as logos and colours.</p><p class="fragment">You can explore the <a href="https://cloud.google.com/vision/docs/drag-and-drop">Google Image API demo</a> yourself.</p><p class="fragment"><strong>December 2026 update:</strong> A multimodal assistant may combine image understanding with text generation and tools, but each part still needs evaluation.</p></div>
 		</section>
 		<section class="slide" id="slide-31" aria-labelledby="heading-31">
 			<h2 id="heading-31">Startup Anecdote - 2017</h2><p>The fashion app...</p>
@@ -311,20 +311,20 @@
 		</section>
 		<section class="slide" id="slide-33" aria-labelledby="heading-33">
 			<h2 id="heading-33">Care Needed</h2><img class="fragment" src="images/not-gorillas.png" alt="Image recognition bias example">
-			<div class="captions"><p class="fragment">Pre-built models aren't automatically safe or accurate. They can reproduce biases in their training data.</p><p class="fragment">Think about the people affected, test the system in context, and design for privacy and trust.</p></div>
+			<div class="captions"><p class="fragment">Pre-built models aren't automatically safe or accurate. They can reproduce biases in their training data.</p><p class="fragment">Think about the people affected, test the system in context, and design for privacy and trust.</p><p class="fragment"><strong>December 2026 update:</strong> Generative models and agents can also reproduce bias or expose sensitive information; assess the model and the application together.</p></div>
 		</section>
 		<section class="slide" id="slide-34" aria-labelledby="heading-34">
 			<h2 id="heading-34">Fairness, Ethics and Harm</h2>
 			<p>Automated image upscaling with PULSE</p>
 			<div><img src="images/obama.png" alt="Original pixelated image"><img class="fragment" src="images/not-obama.png" alt="Upscaled image"></div>
 			<p>Covered on <a href="https://www.theverge.com/21298762/face-depixelizer-ai-machine-learning-tool-pulse-stylegan-obama-bias">theverge.com</a>, June 2020</p>
-			<div class="captions"><p class="fragment">The pixelated image depicts Barack Obama. The generated upscaled image changes his skin colour and other characteristics.</p><p class="fragment">A plausible-looking output isn't necessarily a faithful one; model and data biases can cause real harm.</p></div>
+			<div class="captions"><p class="fragment">The pixelated image depicts Barack Obama. The generated upscaled image changes his skin colour and other characteristics.</p><p class="fragment">A plausible-looking output isn't necessarily a faithful one; model and data biases can cause real harm.</p><p class="fragment"><strong>December 2026 update:</strong> Generative AI can invent plausible details in images or answers. Check important claims and their sources rather than trusting appearances.</p></div>
 		</section>
 		<section class="slide" id="slide-35" aria-labelledby="heading-35">
 			<h2 id="heading-35">Reading - Fairness, Ethics and Harm</h2>
 			<p>Timnit Gebru, Emily Denton<br><a href="https://sites.google.com/view/fatecv-tutorial/schedule">Harm and Ethics Tutorial</a></p>
 			<p><a href="https://developer.ibm.com/technologies/artificial-intelligence/projects/ai-fairness-360/">IBM Fairness 360</a> (open source bias &amp; fairness toolkit)</p>
-			<div class="captions"><p class="fragment">Classifying people by attributes such as gender, age or race raises important questions about fairness, consent and harm.</p><p class="fragment">Facial recognition is one area of concern. These resources offer starting points for exploring the wider issues.</p></div>
+			<div class="captions"><p class="fragment">Classifying people by attributes such as gender, age or race raises important questions about fairness, consent and harm.</p><p class="fragment">Facial recognition is one area of concern. These resources offer starting points for exploring the wider issues.</p><p class="fragment"><strong>December 2026 update:</strong> For generative AI, also consider training-data provenance, privacy and who may be harmed by generated content or automated actions.</p></div>
 		</section>
 		<section class="slide" id="slide-36" aria-labelledby="heading-36">
 			<h2 id="heading-36">Recap</h2>
